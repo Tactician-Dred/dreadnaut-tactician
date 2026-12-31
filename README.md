@@ -2,7 +2,7 @@
 
 **`0xd98dab3c17ea29e8` reproduced bit-for-bit across `32,833,536` raw IEEE-754 float32 logit bits—measured under live contention (`64` threads pinned to `1` single core at `BelowNormal` priority with hostile `AboveNormal` CPU burners on the same core, 32 Chrome tabs, and BlueStacks 5 playing a game), on Intel integrated graphics (`28/28` layers resident on iGPU), two NVIDIA cards across CUDA and Vulkan, two x86 instruction sets across 35 thread counts (`1..64`, including primes), and the non-x86 portable/ARM64 math path.**
 
-Download the **`4.53 MiB`** static zero-DLL binary + **`1.58 GiB`** `DRED-Llama-3.2-3B` model (`dred_llama32_3b_master.drntac`, `1,700,392,960` bytes, SHA-256 `e35afbe9c6ff54f5dbe4bff3da424467c4c81b18fc74ad8d8f8e1c487acc263e`), run one command, and verify the exact same hash on your own desk in 30 seconds:
+Download the **`4.53 MiB`** static zero-DLL binary ([GitHub Release `v2.0.0`](https://github.com/Tactician-Dred/dreadnaut-tactician/releases/tag/v2.0.0)) + **`1.58 GiB`** `DRED-Llama-3.2-3B` model ([HuggingFace `Tactician-Dred/DRED-Llama-3.2-3B`](https://huggingface.co/Tactician-Dred/DRED-Llama-3.2-3B) — `dred_llama32_3b_master.drntac`, `1,700,392,960` bytes, SHA-256 `e35afbe9c6ff54f5dbe4bff3da424467c4c81b18fc74ad8d8f8e1c487acc263e`), run one command, and verify the exact same hash on your own desk in 30 seconds:
 
 ```powershell
 # 1) Full 4-way cross-silicon verify on your machine (CPU AVX2, AVX-512, CUDA, Vulkan)
@@ -117,8 +117,8 @@ See the signed JSON receipt in [`receipts/4way_cross_silicon_cert_llama32_3b.jso
 
 ## 30-Second Quick Start (Windows x64)
 
-1. Download **`dreadnaut-tactician-v2.0.0-win64.zip`** from the [GitHub Releases](../../releases) page and extract it.
-2. Place a `.drntac` DRED model + `tokenizer.json` inside `./models/` (or set `DRED_MODELS_DIR`).
+1. Download **`dreadnaut-tactician-v2.0.0-win64.zip`** (or the macOS Apple Silicon / Linux tarball) from [GitHub Releases `v2.0.0`](https://github.com/Tactician-Dred/dreadnaut-tactician/releases/tag/v2.0.0) and extract it.
+2. Download `dred_llama32_3b_master.drntac` + `tokenizer.json` from [huggingface.co/Tactician-Dred/DRED-Llama-3.2-3B](https://huggingface.co/Tactician-Dred/DRED-Llama-3.2-3B) into `./models/dred_llama32_3b/` (or set `DRED_MODELS_DIR`).
 3. Run:
 
 ```powershell
