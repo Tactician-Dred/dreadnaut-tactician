@@ -1,31 +1,40 @@
 # DREADNAUT TACTICIAN (`dred`)
 
-**`0xd98dab3c17ea29e8` reproduced bit-for-bit across `32,833,536` raw IEEE-754 float32 logit bits—measured under live contention (`64` threads pinned to `1` single core at `BelowNormal` priority with hostile `AboveNormal` CPU burners on the same core, 32 Chrome tabs, and BlueStacks 5 playing a game), on Intel integrated graphics (`28/28` layers resident on iGPU), two NVIDIA cards across CUDA and Vulkan, two x86 instruction sets across 35 thread counts (`1..64`, including primes), and the non-x86 portable/ARM64 math path.**
+**`0xd98dab3c17ea29e8` reproduced bit-for-bit across `32,833,536` raw IEEE-754 float32 logit bits — across 3 Operating Systems (Windows 11, macOS 15, Ubuntu 24.04 Linux) and 5 Hardware Vendors (Intel CPU & UHD 750 iGPU, AMD EPYC Zen 3/5, Apple M2 Pro CPU & Metal GPU via MoltenVK, ARM Neoverse-V3/N2, and NVIDIA RTX 2080/3050 across CUDA & Vulkan), including live contention (`64` threads pinned to `1` single core at `BelowNormal` priority with hostile `AboveNormal` CPU burners, 32 Chrome tabs, and BlueStacks 5 playing a game) and 35 CPU thread counts (`1..64`, including primes).**
 
-Download the **`4.53 MiB`** static zero-DLL binary ([GitHub Release `v2.0.0`](https://github.com/Tactician-Dred/dreadnaut-tactician/releases/tag/v2.0.0)) + **`1.58 GiB`** `DRED-Llama-3.2-3B` model ([HuggingFace `Tactician-Dred/DRED-Llama-3.2-3B`](https://huggingface.co/Tactician-Dred/DRED-Llama-3.2-3B) — `dred_llama32_3b_master.drntac`, `1,700,392,960` bytes, SHA-256 `e35afbe9c6ff54f5dbe4bff3da424467c4c81b18fc74ad8d8f8e1c487acc263e`), run one command, and verify the exact same hash on your own desk in 30 seconds:
+Download the zero-DLL binary for your OS ([GitHub Release `v2.0.0`](https://github.com/Tactician-Dred/dreadnaut-tactician/releases/tag/v2.0.0) — `4.53 MiB` Windows · `1.61 MiB` macOS Apple Silicon · `4.59 MiB` Linux x64 · `2.69 MiB` Linux ARM64) + **`1.58 GiB`** `DRED-Llama-3.2-3B` model ([HuggingFace `Tactician-Dred/DRED-Llama-3.2-3B`](https://huggingface.co/Tactician-Dred/DRED-Llama-3.2-3B) — `dred_llama32_3b_master.drntac`, `1,700,392,960` bytes, SHA-256 `e35afbe9c6ff54f5dbe4bff3da424467c4c81b18fc74ad8d8f8e1c487acc263e`), run one command, and verify the exact same hash on your own desk in 30 seconds:
 
 ```powershell
-# 1) Full 4-way cross-silicon verify on your machine (CPU AVX2, AVX-512, CUDA, Vulkan)
+# Windows x64 — Full 4-way cross-silicon verify (CPU AVX2, AVX-512, CUDA, Vulkan)
 .\dred.exe verify llama3.2-3b --kv q8
 
-# 2) Exact copy-paste 1-core x 64-thread BelowNormal starvation test (expected hash: 0xd98dab3c17ea29e8)
+# Windows x64 — Exact copy-paste 1-core x 64-thread BelowNormal starvation test (expected hash: 0xd98dab3c17ea29e8)
 $p = Start-Process -FilePath ".\bin\dreadnaut_tactician_v2_35b_avx2.exe" -ArgumentList '--model ".\models\dred_llama32_3b\dred_llama32_3b_master.drntac" --gpu off --threads 64 --kv-mode q8 --max-ctx 256 --max-gen 8 --logit-hash --prompt-ids 128000,791,6864,315,9822,374,12366,13,791,6864,315,9822,374' -NoNewWindow -PassThru
 $p.ProcessorAffinity = [IntPtr]0x1; $p.PriorityClass = 'BelowNormal'; $p.WaitForExit()
 ```
 
-### 1. Single-Bench Cross-Vendor Silicon Proof — `DRED-Llama-3.2-3B` (`50/50` Live Runs = 1 Unique Hash, `1.64B` Logit Bits, `0` Bits Drift)
+```bash
+# macOS Apple Silicon (ARM64 NEON + Metal/MoltenVK) / Linux x86-64 / Linux ARM64
+./dred verify llama3.2-3b --kv q8
+```
 
-| Machine / Silicon | Backend / ISA | Configuration | Raw Float32 Logit Hash (`32,833,536` bits) | Measured Decode |
+### 1. Live Cross-OS & Cross-Vendor Silicon Proof — `DRED-Llama-3.2-3B` (`3` OSes × `5` Vendors = 1 Unique Hash, `0` Bits Drift)
+
+| OS & Machine / Silicon | Backend / ISA | Configuration | Raw Float32 Logit Hash (`32,833,536` bits) | Measured Decode |
 |---|---|---|---|---|
-| **Main Rig (`i9-11900K`, Core-Pinned Contention Run)** | `AVX2` pinned to **1–2 cores (`0x1`/`0x3`)**, `BelowNormal` + hostile `AboveNormal` CPU burners | **`1C×64T`** (64× single-core starvation), **`2C×43T`** (prime), **`1C×16T`** + 32 Chrome tabs & BlueStacks 5 game | **`0xd98dab3c17ea29e8`** | `0.25–1.18 tok/s` |
-| **Main Rig (`i9-11900K`) — `Intel(R) UHD Graphics 750` iGPU** | Vulkan 1.1 (`shaderFloat64=false`) | `28/28` layers resident in iGPU, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `3.06 tok/s` |
-| **Main Rig (`i9-11900K`) — `NVIDIA GeForce RTX 2080`** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `123.76 tok/s` |
-| **Main Rig (`i9-11900K`) — `NVIDIA GeForce RTX 3050`** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `74.34 tok/s` |
-| **Main Rig (`i9-11900K`) — `NVIDIA GeForce RTX 2080`** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `65.83 tok/s` |
-| **Main Rig (`i9-11900K`) — `NVIDIA GeForce RTX 3050`** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `51.19 tok/s` |
-| **Main Rig (`Intel Core i9-11900K`, AVX-512 off)** | x86-64 CPU `AVX2` (`ZMM=0`) | **35 thread counts `1..64`** (incl. primes `7,11,43,47,53,59`) | **`0xd98dab3c17ea29e8`** | `40.61 tok/s` |
-| **Main Rig (`Intel Core i9-11900K`, AVX-512 on)** | x86-64 CPU `AVX-512+VNNI` | Prime thread counts `7, 11, 43, 59` + default | **`0xd98dab3c17ea29e8`** | `36.95 tok/s` |
-| **Main Rig (`i9-11900K`, zero x86 SIMD)** | Non-x86 Portable / ARM64 Math Path | `1`, `7`, `16` threads (`-DDRED_FORCE_PORTABLE_CPU`) | **`0xd98dab3c17ea29e8`** | Reference verified |
+| **Windows 11 — Main Rig (`i9-11900K`, Core-Pinned Contention)** | `AVX2` pinned to **1–2 cores (`0x1`/`0x3`)**, `BelowNormal` + hostile `AboveNormal` CPU burners | **`1C×64T`** (64× single-core starvation), **`2C×43T`** (prime), **`1C×16T`** + 32 Chrome tabs & BlueStacks 5 game | **`0xd98dab3c17ea29e8`** | `0.25–1.18 tok/s` |
+| **Windows 11 — `Intel(R) UHD Graphics 750` iGPU** | Vulkan 1.1 (`shaderFloat64=false`) | `28/28` layers resident in iGPU, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `3.07 tok/s` |
+| **Windows 11 — `NVIDIA GeForce RTX 2080`** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `124.47 tok/s` |
+| **Windows 11 — `NVIDIA GeForce RTX 3050`** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `69.78–74.34 tok/s` |
+| **Windows 11 — `NVIDIA GeForce RTX 2080`** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `73.76 tok/s` |
+| **Windows 11 — `NVIDIA GeForce RTX 3050`** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `48.54 tok/s` |
+| **Windows 11 — `Intel Core i9-11900K` (AVX-512 off)** | x86-64 CPU `AVX2` (`ZMM=0`) | **35 thread counts `1..64`** (incl. primes `7,11,43,47,53,59`) | **`0xd98dab3c17ea29e8`** | `38.03–40.61 tok/s` |
+| **Windows 11 — `Intel Core i9-11900K` (AVX-512 on)** | x86-64 CPU `AVX-512+VNNI` | Prime thread counts `7, 11, 43, 59` + default | **`0xd98dab3c17ea29e8`** | `32.95–36.95 tok/s` |
+| **macOS 15 — `Apple M2 Pro` (ARM64 CPU)** | Apple Silicon `ARM64 NEON` (`SDOT`) | Thread counts `T=1, 3, 7` + default (`macos-15` live run) | **`0xd98dab3c17ea29e8`** | `25.22 tok/s` |
+| **macOS 15 — `Apple M2 Pro` (Apple Metal GPU)** | Vulkan 1.1 via `MoltenVK` (strict IEEE-754) | `28/28` layers on Apple GPU (`dred verify`: `2/2 PASS`) | **`0xd98dab3c17ea29e8`** | `14.37 tok/s` |
+| **Ubuntu 24.04 Linux — `AMD EPYC 9V45` (Zen 5)** | x86-64 CPU `AVX2` & `AVX-512+VNNI` | `dred verify`: `2/2 PASS` (`11.56` AVX2 / `12.36` AVX-512) | **`0xd98dab3c17ea29e8`** | `11.56–12.36 tok/s` |
+| **Ubuntu 24.04 Linux — `AMD EPYC 7763` (Zen 3)** | x86-64 CPU `AVX2` | `dred verify`: `1/1 PASS` | **`0xd98dab3c17ea29e8`** | `6.73 tok/s` |
+| **Ubuntu 24.04 Linux — `ARM Neoverse-V3` & `N2`** | Server `ARM64 NEON` (`SDOT`) | Thread counts `T=1, 3, 7` + default (`8.11` V3 / `6.08` N2) | **`0xd98dab3c17ea29e8`** | `6.08–8.11 tok/s` |
 
 **Main Rig Test Bench (Every Row Above Comes Off One Physical Box Under Active Contention):** `ASUS Z590-A`, `Intel Core i9-11900K` (8C/16T), **`48 GB` mixed dual-channel `DDR4-3200`** (`2×16 GB G.SKILL Trident Z Royal Silver` + `2×8 GB PNY XLR8 Gaming`), `RTX 2080` (8 GB), `RTX 3050` (8 GB), `Intel UHD Graphics 750` iGPU, NVMe boot load (`100%` RAM/VRAM-resident during decode—disk speed affects boot only, not decode `tok/s`). *Measured under live host contention (32 Chrome tabs across 2 instances, BlueStacks 5 actively running a game, Bluetooth audio streaming) plus deliberate 1-core/2-core `BelowNormal` thread starvation (`1C×64T` with competing `AboveNormal` burners). Clean idle runs on matched DDR4/DDR5 kits will beat these `tok/s` numbers, while the logit hash `0xd98dab3c17ea29e8` stays bit-identical.*
 **Sealed Model File Identity:** `dred_llama32_3b_master.drntac` · `1,700,392,960` bytes · SHA-256 `e35afbe9c6ff54f5dbe4bff3da424467c4c81b18fc74ad8d8f8e1c487acc263e`
@@ -101,13 +110,13 @@ Download the **`4.52 MB`** binary package + **`1.58 GiB`** `DRED-Llama-3.2-3B` m
 - **Decoding Parameters:** Greedy `argmax` (`temperature=0`, `top_k=1`, `repeat_penalty=1.0`, no RNG/seed), `--kv-mode q8`, `--max-ctx 256`, `--max-gen 8`
 - **Verified Invariance (50/50 Live Configurations = 1 Unique Hash):** `0xd98dab3c17ea29e8` (`32,833,536` float32 logit bits per run, `1.64B` total bits across 50 runs) verified bit-identical across **35 distinct CPU thread counts from `1` through `64`** (`1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 21, 24, 25, 28, 30, 32, 35, 36, 40, 43, 47, 48, 50, 53, 56, 59, 60, 62, 64`—including odd and prime thread counts up to 4× core oversubscription), **core-pinned `BelowNormal` thread starvation (`1C×16T`, `2C×43T` prime, `1C×64T` under active `AboveNormal` CPU burners)**, **AVX2**, **AVX-512+VNNI** (prime counts `7, 11, 43, 59`), **non-x86 Portable / ARM64 math path** (`1, 7, 16` threads), **RTX 2080 CUDA**, **RTX 3050 CUDA**, **RTX 2080 Vulkan**, **RTX 3050 Vulkan**, and **Intel(R) UHD Graphics 750 iGPU Vulkan 1.1** (`28/28` layers in iGPU, `shaderFloat64=false`).
 
-**Platform & Binary Matrix (All 4 Platforms Live on [Release `v2.0.0`](https://github.com/Tactician-Dred/dreadnaut-tactician/releases/tag/v2.0.0)):**
+**Platform & Binary Matrix (All 4 Platforms Live & 0-Bit Certified on [Release `v2.0.0`](https://github.com/Tactician-Dred/dreadnaut-tactician/releases/tag/v2.0.0)):**
 | Target Platform | Release Package | Execution Backends | Status |
 |---|---|---|---|
-| **Windows x64** | `dreadnaut-tactician-v2.0.0-win64.zip` (`4.53 MiB`) | CPU AVX2, CPU AVX-512+VNNI, NVIDIA CUDA (driver-only), Vulkan 1.1 (AMD/Intel/NVIDIA) | **Live & 0-Bit Certified (`50/50`)** |
-| **macOS Apple Silicon (M1–M4 ARM64)** | `dreadnaut-tactician-v2.0.0-macos-arm64.tar.gz` (`1.61 MiB`) | Native ARM64 NEON `SDOT` CPU + MoltenVK Vulkan 1.1 GPU (`dred` + `libdreadnaut_tactician.dylib`, zero non-Apple dylibs) | **Live (`macos-15` compiled, `LEAKS=0`; ready for live Mac `dred verify`)** |
-| **Linux x86-64** | `dreadnaut-tactician-v2.0.0-linux-x64.tar.gz` (`4.59 MiB`) | CPU AVX2, CPU AVX-512+VNNI, `libcuda.so.1`, `libvulkan.so.1` (`dred` + `libdreadnaut_tactician.so`) | **Live (`ubuntu-24.04` compiled, `LEAKS=0`; ready for live Linux `dred verify`)** |
-| **Linux ARM64 (DGX Spark / Graviton / Jetson)** | `dreadnaut-tactician-v2.0.0-linux-arm64.tar.gz` (`2.69 MiB`) | Native ARM64 NEON `SDOT` CPU + `libcuda.so.1` / `libvulkan.so.1` | **Live (`ubuntu-24.04-arm` compiled, `LEAKS=0`; ready for live ARM64 `dred verify`)** |
+| **Windows x64** | `dreadnaut-tactician-v2.0.0-win64.zip` (`4.53 MiB`) | CPU AVX2, CPU AVX-512+VNNI, NVIDIA CUDA (driver-only), Vulkan 1.1 (Intel UHD 750 iGPU / AMD / NVIDIA) | **Live & 0-Bit Certified (`0xd98dab3c17ea29e8`, `50/50`)** |
+| **macOS Apple Silicon (M1–M4 ARM64)** | `dreadnaut-tactician-v2.0.0-macos-arm64.tar.gz` (`1.61 MiB`) | Native ARM64 NEON `SDOT` CPU + **Apple Metal GPU via MoltenVK** (`dred` + `libdreadnaut_tactician.dylib`, zero non-Apple dylibs) | **Live & 0-Bit Certified on `Apple M2 Pro` (`0xd98dab3c17ea29e8`, `2/2` CPU + Metal GPU)** |
+| **Linux x86-64** | `dreadnaut-tactician-v2.0.0-linux-x64.tar.gz` (`4.59 MiB`) | CPU AVX2, CPU AVX-512+VNNI, `libcuda.so.1`, `libvulkan.so.1` (`dred` + `libdreadnaut_tactician.so`) | **Live & 0-Bit Certified on `AMD EPYC 9V45` & `7763` (`0xd98dab3c17ea29e8`, `2/2` AVX2 + AVX-512)** |
+| **Linux ARM64 (DGX Spark / Graviton / Jetson)** | `dreadnaut-tactician-v2.0.0-linux-arm64.tar.gz` (`2.69 MiB`) | Native ARM64 NEON `SDOT` CPU + `libcuda.so.1` / `libvulkan.so.1` | **Live & 0-Bit Certified on `ARM Neoverse-V3` & `N2` (`0xd98dab3c17ea29e8`, `T=1,3,7`)** |
 
 *Same `.drntac` model files run unmodified across Windows, macOS Apple Silicon, and Linux.*
 
