@@ -20,21 +20,23 @@ $p.ProcessorAffinity = [IntPtr]0x1; $p.PriorityClass = 'BelowNormal'; $p.WaitFor
 
 ### 1. Live Cross-OS & Cross-Vendor Silicon Proof — `DRED-Llama-3.2-3B` (`3` OSes × `5` Vendors = 1 Unique Hash, `0` Bits Drift)
 
-| OS & Machine / Silicon | Backend / ISA | Configuration | Raw Float32 Logit Hash (`32,833,536` bits) | Measured Decode |
+*Provenance note (all rows below are first-party runs by Axiom Integrated Machines — Windows rows on our physical desk bench; macOS and Linux rows on standard GitHub Actions hosted runners `macos-15`, `ubuntu-24.04`, and `ubuntu-24.04-arm`. Independent third-party verifications are open now via the 30-second command above.)*
+
+| OS, Host / Provider & Silicon | Backend / ISA | Configuration | Raw Float32 Logit Hash (`32,833,536` bits) | Measured Decode |
 |---|---|---|---|---|
-| **Windows 11 — Main Rig (`i9-11900K`, Core-Pinned Contention)** | `AVX2` pinned to **1–2 cores (`0x1`/`0x3`)**, `BelowNormal` + hostile `AboveNormal` CPU burners | **`1C×64T`** (64× single-core starvation), **`2C×43T`** (prime), **`1C×16T`** + 32 Chrome tabs & BlueStacks 5 game | **`0xd98dab3c17ea29e8`** | `0.25–1.18 tok/s` |
-| **Windows 11 — `Intel(R) UHD Graphics 750` iGPU** | Vulkan 1.1 (`shaderFloat64=false`) | `28/28` layers resident in iGPU, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `3.07 tok/s` |
-| **Windows 11 — `NVIDIA GeForce RTX 2080`** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `124.47 tok/s` |
-| **Windows 11 — `NVIDIA GeForce RTX 3050`** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `69.78–74.34 tok/s` |
-| **Windows 11 — `NVIDIA GeForce RTX 2080`** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `73.76 tok/s` |
-| **Windows 11 — `NVIDIA GeForce RTX 3050`** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `48.54 tok/s` |
-| **Windows 11 — `Intel Core i9-11900K` (AVX-512 off)** | x86-64 CPU `AVX2` (`ZMM=0`) | **35 thread counts `1..64`** (incl. primes `7,11,43,47,53,59`) | **`0xd98dab3c17ea29e8`** | `38.03–40.61 tok/s` |
-| **Windows 11 — `Intel Core i9-11900K` (AVX-512 on)** | x86-64 CPU `AVX-512+VNNI` | Prime thread counts `7, 11, 43, 59` + default | **`0xd98dab3c17ea29e8`** | `32.95–36.95 tok/s` |
-| **macOS 15 — `Apple M2 Pro` (ARM64 CPU)** | Apple Silicon `ARM64 NEON` (`SDOT`) | Thread counts `T=1, 3, 7` + default (`macos-15` live run) | **`0xd98dab3c17ea29e8`** | `25.22 tok/s` |
-| **macOS 15 — `Apple M2 Pro` (Apple Metal GPU)** | Vulkan 1.1 via `MoltenVK` (strict IEEE-754) | `28/28` layers on Apple GPU (`dred verify`: `2/2 PASS`) | **`0xd98dab3c17ea29e8`** | `14.37 tok/s` |
-| **Ubuntu 24.04 Linux — `AMD EPYC 9V45` (Zen 5)** | x86-64 CPU `AVX2` & `AVX-512+VNNI` | `dred verify`: `2/2 PASS` (`11.56` AVX2 / `12.36` AVX-512) | **`0xd98dab3c17ea29e8`** | `11.56–12.36 tok/s` |
-| **Ubuntu 24.04 Linux — `AMD EPYC 7763` (Zen 3)** | x86-64 CPU `AVX2` | `dred verify`: `1/1 PASS` | **`0xd98dab3c17ea29e8`** | `6.73 tok/s` |
-| **Ubuntu 24.04 Linux — `ARM Neoverse-V3` & `N2`** | Server `ARM64 NEON` (`SDOT`) | Thread counts `T=1, 3, 7` + default (`8.11` V3 / `6.08` N2) | **`0xd98dab3c17ea29e8`** | `6.08–8.11 tok/s` |
+| **Windows 11 — Desk Bench (`i9-11900K`, Core-Pinned Contention)** | `AVX2` pinned to **1–2 cores (`0x1`/`0x3`)**, `BelowNormal` + hostile `AboveNormal` CPU burners | **`1C×64T`** (64× single-core starvation), **`2C×43T`** (prime), **`1C×16T`** + 32 Chrome tabs & BlueStacks 5 game | **`0xd98dab3c17ea29e8`** | `0.25–1.18 tok/s` |
+| **Windows 11 — Desk Bench (`Intel(R) UHD Graphics 750` iGPU)** | Vulkan 1.1 (`shaderFloat64=false`) | `28/28` layers resident in iGPU, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `3.07 tok/s` |
+| **Windows 11 — Desk Bench (`NVIDIA GeForce RTX 2080`)** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `124.47 tok/s` |
+| **Windows 11 — Desk Bench (`NVIDIA GeForce RTX 3050`)** | CUDA (Driver-Only, 0 NVRTC) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `69.78–74.34 tok/s` |
+| **Windows 11 — Desk Bench (`NVIDIA GeForce RTX 2080`)** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `73.76 tok/s` |
+| **Windows 11 — Desk Bench (`NVIDIA GeForce RTX 3050`)** | Vulkan 1.1 (Zero CUDA) | `28/28` layers, `--kv-mode q8` | **`0xd98dab3c17ea29e8`** | `48.54 tok/s` |
+| **Windows 11 — Desk Bench (`Intel Core i9-11900K`, AVX-512 off)** | x86-64 CPU `AVX2` (`ZMM=0`) | **35 thread counts `1..64`** (incl. primes `7,11,43,47,53,59`) | **`0xd98dab3c17ea29e8`** | `38.03–40.61 tok/s` |
+| **Windows 11 — Desk Bench (`Intel Core i9-11900K`, AVX-512 on)** | x86-64 CPU `AVX-512+VNNI` | Prime thread counts `7, 11, 43, 59` + default | **`0xd98dab3c17ea29e8`** | `32.95–36.95 tok/s` |
+| **macOS 15 — GitHub Actions `macos-15` (`Apple M2 Pro (Virtual)`)** | Apple Silicon `ARM64 NEON` (`SDOT`) | First-party CI run, thread counts `T=1, 3, 7` + default | **`0xd98dab3c17ea29e8`** | `25.22 tok/s` |
+| **macOS 15 — GitHub Actions `macos-15` (`Apple M2 Pro` Metal GPU)** | Vulkan 1.1 via `MoltenVK` (strict IEEE-754) | First-party CI run, `28/28` layers on Apple GPU (`dred verify`: `2/2 PASS`) | **`0xd98dab3c17ea29e8`** | `14.37 tok/s` |
+| **Ubuntu 24.04 — GitHub Actions `ubuntu-24.04` (`AMD EPYC 9V45` Zen 5)** | x86-64 CPU `AVX2` & `AVX-512+VNNI` | First-party CI run (Azure VM), `dred verify`: `2/2 PASS` (`11.56` AVX2 / `12.36` AVX-512) | **`0xd98dab3c17ea29e8`** | `11.56–12.36 tok/s` |
+| **Ubuntu 24.04 — GitHub Actions `ubuntu-24.04` (`AMD EPYC 7763` Zen 3)** | x86-64 CPU `AVX2` | First-party CI run (Azure VM), `dred verify`: `1/1 PASS` | **`0xd98dab3c17ea29e8`** | `6.73 tok/s` |
+| **Ubuntu 24.04 — GitHub Actions `ubuntu-24.04-arm` (`ARM Neoverse-V3` & `N2`)** | ARM64 CPU `NEON` (`SDOT`) | First-party CI run (Azure ARM64 VM), `T=1, 3, 7` + default (`8.11` V3 / `6.08` N2) | **`0xd98dab3c17ea29e8`** | `6.08–8.11 tok/s` |
 
 **Main Rig Test Bench (Every Row Above Comes Off One Physical Box Under Active Contention):** `ASUS Z590-A`, `Intel Core i9-11900K` (8C/16T), **`48 GB` mixed dual-channel `DDR4-3200`** (`2×16 GB G.SKILL Trident Z Royal Silver` + `2×8 GB PNY XLR8 Gaming`), `RTX 2080` (8 GB), `RTX 3050` (8 GB), `Intel UHD Graphics 750` iGPU, NVMe boot load (`100%` RAM/VRAM-resident during decode—disk speed affects boot only, not decode `tok/s`). *Measured under live host contention (32 Chrome tabs across 2 instances, BlueStacks 5 actively running a game, Bluetooth audio streaming) plus deliberate 1-core/2-core `BelowNormal` thread starvation (`1C×64T` with competing `AboveNormal` burners). Clean idle runs on matched DDR4/DDR5 kits will beat these `tok/s` numbers, while the logit hash `0xd98dab3c17ea29e8` stays bit-identical.*
 **Sealed Model File Identity:** `dred_llama32_3b_master.drntac` · `1,700,392,960` bytes · SHA-256 `e35afbe9c6ff54f5dbe4bff3da424467c4c81b18fc74ad8d8f8e1c487acc263e`
