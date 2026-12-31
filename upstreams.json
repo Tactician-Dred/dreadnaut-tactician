@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "policy": "ZERO_GPL_COMMERCIAL_CLEAN_ROOM",
+  "forbidden_licenses": [
+    "GPL-2.0",
+    "GPL-3.0",
+    "AGPL-3.0",
+    "SSPL-1.0"
+  ],
+  "components": [
+    {
+      "name": "Dreadnaut Tactician Core Runtime",
+      "kind": "first_party",
+      "license": "Proprietary (Axiom Integrated Machines)",
+      "commercial_ok": true
+    },
+    {
+      "name": "Vulkan 1.1 Loader API Definitions",
+      "kind": "api_spec",
+      "license": "Apache-2.0",
+      "commercial_ok": true
+    },
+    {
+      "name": "CUDA Driver API Definitions",
+      "kind": "api_spec",
+      "license": "NVIDIA CUDA EULA (dynamic nvcuda.dll)",
+      "commercial_ok": true
+    },
+    {
+      "name": "MinGW-w64 Winpthreads / Runtime (GCC Runtime Library Exception)",
+      "kind": "toolchain_runtime",
+      "license": "ZPL-2.1 / MIT / GCC-exception-3.1",
+      "commercial_ok": true
+    },
+    {
+      "name": "Meta Llama 3.2 3B Instruct",
+      "kind": "upstream_model",
+      "license": "Llama-3.2-Community",
+      "notice_required": true,
+      "commercial_ok": true
+    },
+    {
+      "name": "Intelligent-Internet II-Medical-8B",
+      "kind": "upstream_model",
+      "license": "Apache-2.0",
+      "commercial_ok": true
+    },
+    {
+      "name": "Foundation-Sec-8B-Reasoning",
+      "kind": "upstream_model",
+      "license": "Apache-2.0",
+      "commercial_ok": true
+    },
+    {
+      "name": "Mistral Ministral-3-14B-Instruct",
+      "kind": "upstream_model",
+      "license": "Apache-2.0",
+      "commercial_ok": true
+    },
+    {
+      "name": "Mistral Devstral-Small-2507 (24B)",
+      "kind": "upstream_model",
+      "license": "Apache-2.0",
+      "commercial_ok": true
+    },
+    {
+      "name": "Microsoft Phi-4-reasoning-plus (14B)",
+      "kind": "upstream_model",
+      "license": "MIT",
+      "commercial_ok": true
+    },
+    {
+      "name": "Qwen 3.5 35B-A3B",
+      "kind": "upstream_model",
+      "license": "Apache-2.0",
+      "commercial_ok": true
+    },
+    {
+      "name": "CDC ICD-10-CM / MedlinePlus / FDA 21 CFR / DEA CSA",
+      "kind": "codex_dataset",
+      "license": "US Public Domain (CC0 / 17 USC 105)",
+      "commercial_ok": true
+    },
+    {
+      "name": "Human Phenotype Ontology (HPO) / MONDO",
+      "kind": "codex_dataset",
+      "license": "CC-BY-4.0",
+      "notice_required": true,
+      "commercial_ok": true
+    }
+  ]
+}

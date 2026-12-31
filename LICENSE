@@ -1,0 +1,32 @@
+AXIOM INTEGRATED MACHINES — DREADNAUT TACTICIAN BINARY EVALUATION & LOCAL USE LICENSE
+Copyright (c) 2026 Axiom Integrated Machines. All Rights Reserved.
+
+1. SCOPE
+   This repository contains:
+   (a) Public integration headers (`include/dreadnaut_tactician_capi.h`), client examples
+       (`examples/`), documentation, and verification receipts (`receipts/`), which are
+       licensed under the MIT License for integration and auditing purposes.
+   (b) Compiled Dreadnaut Tactician binaries distributed via official GitHub Releases
+       (`dred.exe`, `dreadnaut_tactician_*.exe`, `dreadnaut_tactician.dll`, collectively
+       the "Runtime Binaries").
+
+2. PERMITTED USE OF RUNTIME BINARIES
+   Axiom Integrated Machines grants you a non-exclusive, revocable, royalty-free license
+   to download, execute, benchmark, and verify the Runtime Binaries for:
+   - Personal, academic, and independent developer local AI execution;
+   - Internal evaluation, PoDI determinism auditing, and non-commercial prototyping.
+
+3. RESTRICTIONS
+   You may NOT:
+   - Decompile, disassemble, reverse-engineer, or attempt to derive proprietary algorithms,
+     compression formats, or source code from the Runtime Binaries;
+   - Redistribute modified Runtime Binaries or resell the Runtime Binaries as a hosted
+     cloud API or commercial OEM component without a written commercial license from
+     Axiom Integrated Machines.
+
+4. COMMERCIAL & ENTERPRISE LICENSING
+   For commercial redistribution, enterprise/clinical production deployments, custom
+   `.drntac` model conversions, or sealed cartridge licensing, contact Axiom Integrated Machines.
+
+5. DISCLAIMER
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

@@ -1,0 +1,16 @@
+# Keep git repository clean; attach compiled binaries & .drntac weights to GitHub Releases / HuggingFace
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.drntac
+*.dredlora
+*.safetensors
+*.gguf
+models/
+bin/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
